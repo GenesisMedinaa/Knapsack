@@ -8,28 +8,29 @@ using namespace std;
 
 struct Daily {
 
-    //make a mandatory -8 sleep
     //Daily essentials like eating, sleeping, and showering are excluded
     //due to many possible different times.
     //Cooking vs gettinng take out are included (doing vs not doing)
+    //Base actions pre-assigned
     vector<string> actions = {"Gym", "Clean House", "Laundry", 
-    "Clean Snow", "Organize Bedroom", "Take Trash", "Get Groceries", 
+    "Clean Snow", "Organize Bedroom", "Take Trash Out", "Get Groceries", 
     "Gaming", "Delete Old Files", "Do Homework", "Read a Book", 
-    "Bake Something", "Watch TV", "Small Nap", "Get Take Out"};
+    "Bake Something", "Watch TV", "Small Nap", "Get Take Out",
+    "Go to the mall", "Watch a Movie", "Go to bank", "Go Downtown",
+    "Extra sleep in"};
 
-    //weight
-    //uses 60 minutes to differentiate hours vs minutes
+    //Weight -- Uses 60 minutes to differentiate hours vs minutes
     vector<int> minutes = {120, 240, 110, 60, 30, 5, 140, 240,
-    85, 120, 90, 120, 150, 30, 45};
+    85, 120, 90, 120, 150, 30, 45, 180, 180, 45, 300, 60};
 
-    //value ranges from 1-5 1 being the least productive to 5 being most 
-    //productive on a daily basis and whether its needed daily vs weekly
-    //weekly = lower ranking & daily = higher ranking
-    //hobbies are neutral "3"
+    //value ranges from 1-5 -- 1 being the least productive to 5 being
+    //the largest most are between 2 or 3 since basic essentials are 
+    //removed to avoid conflict over daily repeating tasks
     vector<int> value = {4, 4, 3, 2, 3, 2, 1, 2, 3, 
-    3, 3, 3, 3, 3, 2};
+    3, 3, 3, 3, 3, 2, 2, 3, 5, 1, 1};
 };
 
+//to keep track of the actions and values
 struct Result{
     int totalValue;
     vector<int> picked;

@@ -41,14 +41,16 @@ int main(){
 
         vector<bool> finish(Day.actions.size(), false);
 
+        //Takes care of remaining, created to take off the tasks that have
+        //been completed and leave the tasks that need to be tended still
+        //clear everything in remaing (the base actions pre-assinged)
+        //then use "Day" actions left over and push those into remaining
         for (int index : M.picked){
             finish[index] = true;
         }
-
         remaining.actions.clear();
         remaining.minutes.clear();
         remaining.value.clear();
-
         for(int i = 0; i < finish.size(); i++){
             if(finish[i] == false){
                 remaining.actions.push_back(Day.actions[i]);
@@ -56,8 +58,10 @@ int main(){
                 remaining.value.push_back(Day.value[i]);
             }
         }
-        Day = remaining;
+
+        //Prints which day its on
         cout << "Day " << today << endl;
+        
         int reserved = 0;
     
         //Loop to count for used minutes and gather actions in day
@@ -67,8 +71,10 @@ int main(){
 
             reserved += Day.minutes[index];
         }
+        Day = remaining;
         cout << "Total Minutes: " << reserved << endl;
         cout << "Total Productivity : " << M.totalValue << endl;
+
     }
     return 0;
 }
