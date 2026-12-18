@@ -9,18 +9,26 @@ using namespace std;
 struct Daily {
 
     //make a mandatory -8 sleep
+    //Daily essentials like eating, sleeping, and showering are excluded
+    //due to many possible different times.
+    //Cooking vs gettinng take out are included (doing vs not doing)
     vector<string> actions = {"Gym", "Cook", "Walk Dog", "Feed pets",
-    "Clean House", "Laundry", "Clean Snow", "Organize Room", 
-    "Take Trash", "Get Groceries", "Bathe Dog", "Gaming", "Shower"};
+    "Clean House", "Laundry", "Clean Snow", "Organize Bedroom", 
+    "Take Trash", "Get Groceries", "Bathe Dog", "Gaming", "Clean Litter Box",
+     "Delete Old Files", "Do Homework",
+    "Read a Book", "Bake Something", "Watch TV", "Small Nap", "Get Take Out"};
 
-    //uses 60 minutes to differentiate hours vs minutes
     //weight
+    //uses 60 minutes to differentiate hours vs minutes
     vector<int> minutes = {120, 90, 20, 5, 240, 110, 60, 30, 5, 140, 75, 240,
-    45};
+     10, 85, 120, 90, 120, 150, 30, 35};
 
     //value ranges from 1-5 1 being the least productive to 5 being most 
-    //producte on a daily basis
-    vector<int> value = {3, 5, 4, 5, 2, 1, 1, 3, 4, 2, 1, 2, 5};
+    //productive on a daily basis and whether its needed daily vs weekly
+    //weekly = lower ranking & daily = higher ranking
+    //hobbies are neutral "3"
+    vector<int> value = {4, 5, 4, 5, 3, 2, 1, 3, 4, 2, 1, 2, 4, 3, 4, 
+    3, 3, 3, 3, 2};
 };
 
 struct Result{
