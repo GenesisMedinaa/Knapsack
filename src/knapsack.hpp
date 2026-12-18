@@ -12,23 +12,22 @@ struct Daily {
     //Daily essentials like eating, sleeping, and showering are excluded
     //due to many possible different times.
     //Cooking vs gettinng take out are included (doing vs not doing)
-    vector<string> actions = {"Gym", "Cook", "Walk Dog", "Feed pets",
-    "Clean House", "Laundry", "Clean Snow", "Organize Bedroom", 
-    "Take Trash", "Get Groceries", "Bathe Dog", "Gaming", "Clean Litter Box",
-    "Delete Old Files", "Do Homework", "Read a Book", "Bake Something", 
-    "Watch TV", "Small Nap", "Get Take Out"};
+    vector<string> actions = {"Gym", "Clean House", "Laundry", 
+    "Clean Snow", "Organize Bedroom", "Take Trash", "Get Groceries", 
+    "Gaming", "Delete Old Files", "Do Homework", "Read a Book", 
+    "Bake Something", "Watch TV", "Small Nap", "Get Take Out"};
 
     //weight
     //uses 60 minutes to differentiate hours vs minutes
-    vector<int> minutes = {120, 90, 20, 5, 240, 110, 60, 30, 5, 140, 75, 240,
-     10, 85, 120, 90, 120, 150, 30, 35};
+    vector<int> minutes = {120, 240, 110, 60, 30, 5, 140, 240,
+    85, 120, 90, 120, 150, 30, 45};
 
     //value ranges from 1-5 1 being the least productive to 5 being most 
     //productive on a daily basis and whether its needed daily vs weekly
     //weekly = lower ranking & daily = higher ranking
     //hobbies are neutral "3"
-    vector<int> value = {4, 5, 4, 5, 3, 2, 1, 3, 4, 2, 1, 2, 4, 3, 4, 
-    3, 3, 3, 3, 2};
+    vector<int> value = {4, 4, 3, 2, 3, 2, 1, 2, 3, 
+    3, 3, 3, 3, 3, 2};
 };
 
 struct Result{

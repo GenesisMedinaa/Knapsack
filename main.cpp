@@ -5,35 +5,37 @@ using namespace std;
 
 int main(){
 
-    Daily Monday;
-       //Daily activites subtracted from the day
-    int pets = 30; //feeding and taking out
+    Daily Day;
+       
+    //Daily activites subtracted from the day
+    int pets = 35; //feeding, walking, etc.
     int sleep = 480;
     int showering = 100;
     int eating = 90; //B/L/D accounted all 30 mins
     int work = 480;
+    int commute = 20;
 
     //Placed a set time on essential daily tasks that can vary time
-    //Makes it so knapsacks calculates actual "flexible" time & not daily essentials
-    //16 * 60 (-460 due to sleep (8hrs))
-    //Another 90 subtracted assuming breakfast/lunch/dinner take about 30
-    //mins to eat (each)
-    //- 8 hours of work per day (460)
-    //Lastly 100 minutes subtracted to account for showering day/night plus
-    //the time getting dressed
-    int W = 290;
-    
-    Result M = knapsackBottomUp(Monday, W);
-    int reserved = 0;
-    
-    //Loop to count for used minutes and gather actions in day
-    for (int index : M.picked){
-        cout << Monday.actions[index] << " (" << Monday.minutes[index] << ")" << "(" <<  Monday.value[index] << ")" <<  endl;
+    //Makes it so knapsacks calculates actual "flexible" time & not 
+    //daily essentials
+    int W = 1440 - pets - sleep - showering - eating - work - commute;
 
-        reserved += Monday.minutes[index];
+    //creates a loop to go to the next day
+    for (int today = 1; today < 5; today++){
+
+        cout << "Day " << today << endl;
+        Result M = knapsackBottomUp(Day, W);
+        int reserved = 0;
+    
+        //Loop to count for used minutes and gather actions in day
+        for (int index : M.picked){
+            cout << Day.actions[index] << " (" << Day.minutes[index] 
+            << ")"  << "(" <<  Day.value[index] << ")" <<  endl;
+
+            reserved += Day.minutes[index];
+        }
+        cout << "Total Minutes: " << reserved << endl;
+        cout << "Total Productivity : " << M.totalValue << endl;
     }
-    cout << "Total Mintes: " << reserved << endl;
-    cout << "Total Productivity : " << M.totalValue << endl;
-
     return 0;
 }
