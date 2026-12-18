@@ -15,8 +15,8 @@ struct Daily {
     vector<string> actions = {"Gym", "Cook", "Walk Dog", "Feed pets",
     "Clean House", "Laundry", "Clean Snow", "Organize Bedroom", 
     "Take Trash", "Get Groceries", "Bathe Dog", "Gaming", "Clean Litter Box",
-     "Delete Old Files", "Do Homework",
-    "Read a Book", "Bake Something", "Watch TV", "Small Nap", "Get Take Out"};
+    "Delete Old Files", "Do Homework", "Read a Book", "Bake Something", 
+    "Watch TV", "Small Nap", "Get Take Out"};
 
     //weight
     //uses 60 minutes to differentiate hours vs minutes
