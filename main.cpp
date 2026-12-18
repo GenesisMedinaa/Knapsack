@@ -1,16 +1,23 @@
 #include <iostream>
+using namespace std;
 #include "src/knapsack.hpp"
 
-int main(int argc, char* argv[]) {
-	int n; // the number of items
-	cin >> n;
-	int vals[n], weights[n];
-	for(int i=0; i<n; ++i) {
-		cin >> vals[i] >> weights[i];
-	}
-	int S; // the weight of the knapsack
-	cin >> S;
-	int max_amount = solve(n, vals, weights, S);
-	cout << max_amount << endl;
-	return 0;
+
+int main()
+{
+    // Define a vector of weights
+    vector<int> weight = { 1, 2, 4, 5 };
+
+    // Define a vector of values
+    vector<int> value = { 5, 4, 8, 6 };
+
+    // Knapsack capacity (24 hours - 8 from sleep)
+    int W = 16;
+
+    // Call the function and print the maximum value
+    // obtained
+    cout << "Maximum value = "
+         << knapsackBottomUp(weight, value, W) << endl;
+
+    return 0;
 }

@@ -1,24 +1,62 @@
-/* A simple program demonstrating how to solve knapsack problem using
- * bottom up dynamic programming. Simple idea is if the size is manageable
- * then for each item I have the choice to include it or exclude it, keeping
- * a memo of value if I include it and I dont include the current item.  */
+// C++ program for solving 0/1 Knapsack Problem using
+// tabulation or bottom-up approach
 
 #include <iostream>
-#include <algorithm>
+#include <vector>
+#include <string>
 using namespace std;
 
+struct Daily {
 
-int solve(int n, int vals[], int weights[], int S) {
-	int memo[n+1][S+1];
-	for (int i = 0; i <= S; ++i) memo[0][i] = 0;
-	for(int i=1; i<=n; ++i) {
-		for(int s=0; s <= S; ++s) {
-			if(weights[i-1] > s)
-				memo[i][s] = memo[i-1][s];
-			else {
-				memo[i][s] = max(memo[i-1][s], memo[i-1][s-weights[i-1]]+vals[i-1]);
-			}
-		}
-	}
-	return memo[n][S];
+    //make a mandatory -8 sleep
+    vector<string> actions = {"Gym", "Cook", "Walk Dog", "Feed pets",
+    "Clean House", "Laundry", "Clean Snow", "Organize Room", 
+    "Take Trash", "Get Groceries", "Bathe Dog", "Gaming", "Shower"};
+
+    //uses 60 minutes to differentiate hours vs minutes
+    vector<int> minutes = {120, 90, 20, 5, 240, 110, 60, 30, 5, 140, 75, 240,
+    45};
+
+    //value ranges from 1-5 1 being the least productive to 5 being most 
+    //producte on a daily basis
+    vector<int> value = {3, 5, 4, 5, 2, 1, 1, 3, 4, 2, 1, 2, 5};
+};
+
+// Function to solve 0/1 Knapsack problem using Bottom-up
+// approach
+int knapsackBottomUp(vector<int>& weight,
+                     vector<int>& value, int W)
+{
+    int N = weight.size();
+    // Create a 2D vector to store the maximum value that
+    // can be obtained dp[i][w] represents the maximum value
+    // that can be obtained with the first i items and
+    // capacity w
+    vector<vector<int> > dp(N + 1, vector<int>(W + 1, 0));
+
+    // Iterate over each item
+    for (int i = 1; i <= N; ++i) {
+        // Iterate over each capacity from 1 to W
+        for (int w = 1; w <= W; ++w) {
+            // Check if the weight of the current item is
+            // less than or equal to the current capacity
+            if (weight[i - 1] <= w) {
+                // Max value by including the current item
+                // or excluding it
+                dp[i][w] = max(dp[i - 1][w],
+                               dp[i - 1][w - weight[i - 1]]
+                                   + value[i - 1]);
+            }
+            else {
+                // If current item's weight is more than the
+                // current capacity, exclude it
+                dp[i][w] = dp[i - 1][w];
+            }
+        }
+    }
+
+    // Return the maximum value that can be obtained with
+    // the given capacity W
+    return dp[N][W];
 }
+
