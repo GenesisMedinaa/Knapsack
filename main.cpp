@@ -17,11 +17,24 @@ int main(){
 
     //Placed a set time on essential daily tasks that can vary time
     //Makes it so knapsacks calculates actual "flexible" time & not 
-    //daily essentials
-    int W = 1440 - pets - sleep - showering - eating - work - commute;
+    //daily essentials 
+    int life = work + commute;
+    int essentials = pets + sleep + showering + eating;
+
+    //Makes 2 different vars for day to day times
+    int weekday = 1440 - essentials - life;
+    int weekend = 1440 - essentials;
 
     //creates a loop to go to the next day
-    for (int today = 1; today < 5; today++){
+    //boolean determines weekday or weekend
+    for (int today = 1; today <= 7; today++){
+        int W;
+        bool isWeekend = (today == 6 || today == 7);
+        if (!isWeekend){
+            W = weekday;
+        }else{
+            W = weekend;
+        }
 
         cout << "Day " << today << endl;
         Result M = knapsackBottomUp(Day, W);
