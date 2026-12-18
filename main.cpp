@@ -6,6 +6,7 @@ using namespace std;
 int main(){
 
     Daily Day;
+    Daily remaining;
        
     //Daily activites subtracted from the day
     int pets = 35; //feeding, walking, etc.
@@ -36,8 +37,27 @@ int main(){
             W = weekend;
         }
 
-        cout << "Day " << today << endl;
         Result M = knapsackBottomUp(Day, W);
+
+        vector<bool> finish(Day.actions.size(), false);
+
+        for (int index : M.picked){
+            finish[index] = true;
+        }
+
+        remaining.actions.clear();
+        remaining.minutes.clear();
+        remaining.value.clear();
+
+        for(int i = 0; i < finish.size(); i++){
+            if(finish[i] == false){
+                remaining.actions.push_back(Day.actions[i]);
+                remaining.minutes.push_back(Day.minutes[i]);
+                remaining.value.push_back(Day.value[i]);
+            }
+        }
+        Day = remaining;
+        cout << "Day " << today << endl;
         int reserved = 0;
     
         //Loop to count for used minutes and gather actions in day
